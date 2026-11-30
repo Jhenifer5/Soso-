@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #09050d; /* Fundo escuro para destacar a luz */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 320px;
+  height: 320px;
+}
+
+/* Camada clara de luz que irradia em volta */
+.aura-luz {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 180, 205, 0.75) 0%,
+    rgba(255, 42, 109, 0.4) 45%,
+    rgba(255, 42, 109, 0) 75%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  /* Aparece após o coração se formar (1.8s) e pulsa junto */
+  animation: 
+    acenderLuz 1s ease forwards 1.8s,
+    pulsarLuz 1.2s infinite ease-in-out 2.2s;
+}
+
+.coracao-svg {
+  width: 220px;
+  height: 220px;
+  overflow: visible;
+  z-index: 2;
+  /* Começa a bater logo após se formar */
+  animation: batimento 1.2s infinite ease-in-out 2.2s;
+}
+
+.coracao-caminho {
+  fill: url(#brilhoCoracao);
+  fill-opacity: 0;
+  stroke: #ff759f;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  
+  /* Configuração para desenhar a linha */
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+
+  /* 1º: desenha o contorno | 2º: preenche de cor e brilho */
+  animation: 
+    desenharCoracao 2s ease-in-out forwards,
+    preencherCoracao 0.8s ease forwards 1.6s;
+}
+
+/* --- ANIMAÇÕES --- */
+
+/* 1. Desenha o traço do coração */
+@keyframes desenharCoracao {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 2. Preenche o interior e acende o brilho da borda */
+@keyframes preencherCoracao {
+  to {
+    fill-opacity: 1;
+    stroke: #ffd1df;
+    filter: drop-shadow(0 0 18px rgba(255, 130, 170, 0.95));
+  }
+}
+
+/* 3. Acende a camada clara de luz em volta */
+@keyframes acenderLuz {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 4. Batimento cardíaco realista (tum-tum) */
+@keyframes batimento {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.16);
+  }
+  28% {
+    transform: scale(1.03);
+  }
+  42% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+/* 5. Expansão da luz acompanhando a batida */
+@keyframes pulsarLuz {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  14% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+  28% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  42% {
+    transform: scale(1.35);
+    opacity: 0.95;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coração Pulsante</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Camada de luz difusa no fundo -->
+    <div class="aura-luz"></div>
+
+    <!-- SVG do Coração que se desenha e bate -->
+    <svg class="coracao-svg" viewBox="0 0 200 200">
+      <defs>
+        <!-- Gradiente de brilho interno -->
+        <radialGradient id="brilhoCoracao" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#ff9ebb" />
+          <stop offset="45%" stop-color="#ff2a6d" />
+          <stop offset="100%" stop-color="#b3003b" />
+        </radialGradient>
+      </defs>
+
+      <path 
+        class="coracao-caminho" 
+        d="M 100,175 
+           C 100,175 20,120 20,65 
+           C 20,35 45,15 70,15 
+           C 88,15 96,26 100,35 
+           C 104,26 112,15 130,15 
+           C 155,15 180,35 180,65 
+           C 180,120 100,175 100,175 Z" 
+      />
+    </svg>
+  </div>
+</body>
+</html>
